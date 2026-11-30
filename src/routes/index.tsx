@@ -32,8 +32,8 @@ const highlights = [
   },
 ]
 
-/** YouTube video in the hero: London Koi singing the National Anthem at the 2026 Formula 1 United States Grand Prix (COTA, Austin). */
-const HERO_VIDEO_ID = '13FJ3ZH5ZlM'
+/** Official promo portrait shown in the hero. */
+const HERO_IMAGE = '/img/london-koi-portrait.jpg'
 
 function Hero() {
   return (
@@ -69,20 +69,19 @@ function Hero() {
           </div>
         </div>
 
-        <div className="relative">
-          <div className="aspect-video rounded-3xl overflow-hidden shadow-2xl ring-1 ring-sky-300/60 bg-slate-900">
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${HERO_VIDEO_ID}`}
-              title="London Koi sings the National Anthem at the Formula 1 United States Grand Prix 2026 in Austin, Texas"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-              className="w-full h-full"
+        <div className="relative max-w-md mx-auto w-full">
+          <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl ring-1 ring-sky-300/60 bg-sky-200">
+            <img
+              src={img(HERO_IMAGE, 800)}
+              srcSet={`${img(HERO_IMAGE, 480)} 480w, ${img(HERO_IMAGE, 800)} 800w, ${img(HERO_IMAGE, 1200)} 1200w`}
+              sizes="(min-width: 768px) 28rem, 100vw"
+              alt="London Koi, R&B and soul singer from Birmingham, Alabama"
+              width={1638}
+              height={2048}
+              fetchPriority="high"
+              className="w-full h-full object-cover"
             />
           </div>
-          <p className="mt-3 text-sm text-slate-600 text-center md:text-left">
-            National Anthem &middot; Formula 1 United States Grand Prix 2026, Austin, Texas
-          </p>
         </div>
       </div>
     </section>
