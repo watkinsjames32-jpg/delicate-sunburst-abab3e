@@ -64,7 +64,7 @@ function singleFormat(quality: string, runtime: string) {
   return `Digital single — ${quality} MP3 · ${runtime}`
 }
 
-const SINGLE_PRICE_CENTS = 150
+const SINGLE_PRICE_CENTS = 99
 
 export const products: Product[] = [
   {
@@ -78,6 +78,16 @@ export const products: Product[] = [
     cover: '/img/facetime-new-hot-single.jpg',
     preview: '/audio/facetime-preview.mp3',
     paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/ATR2APYYC4LXJ',
+  },
+  {
+    sku: 'tomorrow',
+    title: 'Tomorrow (A Better You, A Better Me)',
+    format: singleFormat('VBR ~260kbps', '3:05'),
+    description:
+      'London Koi featuring The Birmingham Youth & Adult Fellowship Choir and Ashley Keiko — an uplifting R&B anthem about growing into a better you and a better me.',
+    priceCents: SINGLE_PRICE_CENTS,
+    cover: '/img/tomorrow-cover.jpg',
+    preview: '/audio/tomorrow-preview.mp3',
   },
   {
     sku: 'ride-the-wave',
