@@ -1,13 +1,15 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 
-import { Footer, Nav, PreviewPlayer, YouTubeLink, img } from '../components/site'
-import { featuredProduct, merch } from '../data/catalog'
+import { Footer, Nav, PAYPAL_BUTTON, PaypalCheckout, PreviewPlayer, YouTubeLink, img } from '../components/site'
+import { featuredProduct, findPurchasable, merch } from '../data/catalog'
 import { pastEvents, upcomingEvents } from '../data/events'
 import type { EventMedia, PastEvent, UpcomingEvent } from '../data/events'
 import { interviews } from '../data/interviews'
 import type { Interview } from '../data/interviews'
 import { siteUrl } from './__root'
+
+const featuredPurchasable = findPurchasable(featuredProduct.sku)
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -440,14 +442,24 @@ function Music() {
           />
           <YouTubeLink href={featuredProduct.youtubeUrl} title={featuredProduct.title} />
           <div className="flex flex-wrap items-center gap-4">
-            {/* Opens FaceTime's PayPal payment link; falls back to the store if it has none. */}
-            <a
-              href={featuredProduct.paypalPaymentUrl ?? '/music#music'}
-              {...(featuredProduct.paypalPaymentUrl && { target: '_blank', rel: 'noopener noreferrer' })}
-              className="px-7 py-3 rounded-full bg-[#0070ba] text-white font-semibold hover:bg-[#005ea6] transition-colors shadow-sm"
-            >
-              Buy with PayPal
-            </a>
+            {/* Hosted payment links send no file, so a single without one is bought
+                through the site's own PayPal checkout and downloads straight after. */}
+            {featuredProduct.paypalPaymentUrl ? (
+              <a
+                href={featuredProduct.paypalPaymentUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${PAYPAL_BUTTON} inline-block px-7 py-3`}
+              >
+                Buy with PayPal
+              </a>
+            ) : featuredPurchasable ? (
+              <PaypalCheckout item={featuredPurchasable} variant="lg" />
+            ) : (
+              <a href="/music#music" className={`${PAYPAL_BUTTON} inline-block px-7 py-3`}>
+                Buy with PayPal
+              </a>
+            )}
             <span className="text-sm text-slate-500">
               Also on all major streaming platforms
             </span>

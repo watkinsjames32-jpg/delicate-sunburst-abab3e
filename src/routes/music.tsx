@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { FishSymbol } from 'lucide-react'
 import { useState } from 'react'
 
-import { Footer, Nav, PreviewPlayer, YouTubeLink, img } from '../components/site'
+import { Footer, Nav, PAYPAL_BUTTON, PaypalCheckout, PreviewPlayer, YouTubeLink, img } from '../components/site'
 import { siteUrl } from './__root'
 import {
   formatPrice,
@@ -14,7 +14,6 @@ import {
   type MerchCategory,
   type MerchItem,
   type Product,
-  type Purchasable,
   type UpcomingRelease,
 } from '../data/catalog'
 
@@ -67,69 +66,6 @@ function BuyOptions({ sku, variant = 'lg' }: { sku: string; variant?: 'lg' | 'sm
   }
 
   return <PaypalCheckout item={item} variant={variant} />
-}
-
-const PAYPAL_BUTTON =
-  'rounded-full bg-[#0070ba] text-white font-semibold hover:bg-[#005ea6] transition-colors shadow-sm disabled:opacity-60'
-
-/**
- * "Pay with PayPal" for an item this site sells itself. The buyer's size and
- * colour go to `/api/paypal/checkout`, which sends them on to PayPal; if the
- * order can't be started, the endpoint's reason is shown on the card.
- */
-function PaypalCheckout({
-  item,
-  size,
-  colour,
-  variant = 'sm',
-}: {
-  item: Purchasable
-  size?: string
-  colour?: string
-  variant?: 'lg' | 'sm'
-}) {
-  const [starting, setStarting] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
-  const startCheckout = async () => {
-    if (item.sizes && !size) return setError('Choose a size to continue.')
-    if (item.colours && !colour) return setError('Choose a colour to continue.')
-
-    setStarting(true)
-    setError(null)
-    try {
-      const response = await fetch('/api/paypal/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sku: item.sku, size, colour }),
-      })
-      const body = await response.json()
-      if (response.ok && typeof body?.url === 'string') {
-        const url = new URL(body.url)
-        if (url.protocol !== 'https:' || !['www.paypal.com', 'www.sandbox.paypal.com'].includes(url.hostname)) throw new Error('Invalid checkout URL')
-        window.location.href = body.url as string
-        return
-      }
-      setError(body?.error ?? 'Could not start checkout. Please try again.')
-    } catch {
-      setError('Could not reach checkout. Please check your connection and try again.')
-    }
-    setStarting(false)
-  }
-
-  return (
-    <div>
-      <button
-        type="button"
-        onClick={startCheckout}
-        disabled={starting}
-        className={`${PAYPAL_BUTTON} ${variant === 'lg' ? 'px-7 py-3' : 'px-5 py-2 text-sm'}`}
-      >
-        {starting ? 'Taking you to PayPal…' : 'Buy with PayPal'}
-      </button>
-      {error && <p role="alert" className="text-sm text-red-600 mt-3 max-w-sm">{error}</p>}
-    </div>
-  )
 }
 
 /** Cover art when a release has artwork, otherwise a titled tile. */
