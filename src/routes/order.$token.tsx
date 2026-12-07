@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 
 import { Footer, Nav } from '../components/site'
 import { formatPrice } from '../data/catalog'
@@ -42,20 +42,72 @@ function Delivered({ order, token }: { order: OrderSummary; token: string }) {
     )
   }
 
+  return <MusicDownload order={order} token={token} />
+}
+
+/**
+ * The single's download. The first time the buyer lands here after paying, the
+ * MP3 starts downloading by itself, so it goes straight into the phone's
+ * Downloads (Files on iPhone) without another tap. It only starts once per
+ * browser, so refreshing or revisiting the page doesn't use up downloads.
+ */
+function MusicDownload({ order, token }: { order: OrderSummary; token: string }) {
+  const href = `/api/download/${token}`
+  const [autoStarted, setAutoStarted] = useState(false)
+
+  useEffect(() => {
+    if (order.downloadsLeft <= 0) return
+    const key = `koi-download-started:${token}`
+    try {
+      if (window.localStorage.getItem(key)) return
+      window.localStorage.setItem(key, '1')
+    } catch {
+      // Private browsing can refuse storage; the button still works.
+      return
+    }
+    // The endpoint answers with Content-Disposition: attachment, so the browser
+    // saves the file and stays on this page.
+    const link = document.createElement('a')
+    link.href = href
+    link.download = ''
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    setAutoStarted(true)
+  }, [href, order.downloadsLeft, token])
+
+  // The automatic download used one up after the page loaded its count.
+  const downloadsLeft = Math.max(0, order.downloadsLeft - (autoStarted ? 1 : 0))
+
   return (
     <>
       <p className="text-slate-700 leading-relaxed mb-6">
-        &ldquo;{order.title}&rdquo; is yours to keep. Download the MP3 below and play it on any
-        phone, laptop or car stereo.
+        &ldquo;{order.title}&rdquo; is yours to keep.{' '}
+        {autoStarted
+          ? 'Your download has started — the MP3 is saving to your phone now.'
+          : 'Tap below to save the MP3 to your phone.'}{' '}
+        Play it on any phone, laptop or car stereo.
       </p>
       {order.downloadsLeft > 0 ? (
         <>
-          <a href={`/api/download/${token}`} className={PRIMARY_BUTTON}>
-            Download &ldquo;{order.title}&rdquo;
+          <a href={href} download className={PRIMARY_BUTTON}>
+            {autoStarted ? 'Download again' : 'Download'} &ldquo;{order.title}&rdquo;
           </a>
+          <div className="mt-6 rounded-2xl bg-sky-50 border border-sky-200 p-5 text-sm text-slate-700 leading-relaxed">
+            <p className="font-semibold text-slate-900 mb-2">Finding it on your phone</p>
+            <p className="mb-2">
+              <span className="font-semibold">iPhone:</span> if Safari asks, tap{' '}
+              <em>Download</em>. The song is saved in the <em>Files</em> app under{' '}
+              <em>Downloads</em> — tap it to play.
+            </p>
+            <p>
+              <span className="font-semibold">Android:</span> it&rsquo;s saved to your{' '}
+              <em>Downloads</em> folder and plays in any music app.
+            </p>
+          </div>
           <p className="text-sm text-slate-500 mt-4">
             Bookmark this page — it&rsquo;s your link back to the download.{' '}
-            {order.downloadsLeft} download{order.downloadsLeft === 1 ? '' : 's'} left.
+            {downloadsLeft} download{downloadsLeft === 1 ? '' : 's'} left.
           </p>
         </>
       ) : (
