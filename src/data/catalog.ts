@@ -70,6 +70,7 @@ export const products: Product[] = [
   {
     sku: 'facetime-single',
     bandcampUrl: 'https://londonkoimusic.bandcamp.com/track/facetime',
+    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/E6BRXKW8Q9NR6',
     title: 'FaceTime',
     format: singleFormat('320kbps', '2:38'),
     description:
