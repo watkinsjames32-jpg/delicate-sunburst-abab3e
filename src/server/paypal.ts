@@ -63,7 +63,13 @@ const CLIENT_SECRET_NAMES = [
   'LONDONKOI_PAYPAL_CLIENT_SECRET',
   'PAYPAL_LONDONKOI_CLIENT_SECRET',
   'PAYPAL_SECRET',
+  // Generic names the Londonkoi credentials were also saved under in Netlify.
+  // Tried last, so a properly named PayPal setting always wins.
+  'SECRET_KEY',
 ]
+
+/** Generic Client ID name, tried after the PayPal-specific ones (exact match only). */
+const GENERIC_CLIENT_ID_NAMES = ['CLIENT_ID']
 
 function presentValues(names: string[]): string[] {
   const values = names.map((name) => readEnv(name)).filter((value): value is string => Boolean(value))
@@ -76,7 +82,13 @@ function presentValues(names: string[]): string[] {
  * `PAYPAL_CLIENT_ID_<extra characters>`, which an exact lookup never finds.
  */
 function clientIds(): string[] {
-  return [...new Set([...presentValues(CLIENT_ID_NAMES), ...CLIENT_ID_NAMES.flatMap(readEnvsWithPrefix)])]
+  return [
+    ...new Set([
+      ...presentValues(CLIENT_ID_NAMES),
+      ...CLIENT_ID_NAMES.flatMap(readEnvsWithPrefix),
+      ...presentValues(GENERIC_CLIENT_ID_NAMES),
+    ]),
+  ]
 }
 
 /**
@@ -103,7 +115,7 @@ export function paypalConfigured(): boolean {
 export function describePaypalSetup(): Record<string, boolean> {
   return {
     ...Object.fromEntries(
-      [...CLIENT_ID_NAMES, ...CLIENT_SECRET_NAMES, 'PAYPAL_PAYEE_EMAIL'].map((name) => [
+      [...CLIENT_ID_NAMES, ...GENERIC_CLIENT_ID_NAMES, ...CLIENT_SECRET_NAMES, 'PAYPAL_PAYEE_EMAIL'].map((name) => [
         name,
         Boolean(readEnv(name)),
       ]),

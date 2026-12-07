@@ -174,7 +174,7 @@ business account, and set:
 | `PAYPAL_SHIPPING_USD` | Optional flat shipping added to each merch order, e.g. `6.50`; free when unset |
 | `PAYPAL_PAYEE_EMAIL` | Optional; the PayPal account payments go to. Defaults to `DEFAULT_PAYEE_EMAIL` in `paypal.ts` — `reneegreen96@yahoo.com`, Tomeka Jones's account |
 
-The Client ID is also read from `PAYPAL_LONDONKOI_CLIENT_ID`. A variable whose name only *starts* with `PAYPAL_CLIENT_ID` (e.g. `PAYPAL_CLIENT_ID_BAAD_…`, which is how the Londonkoi Client ID is currently saved) is also tried, after the exact names. When several Client ID / Secret
+The Client ID is also read from `PAYPAL_LONDONKOI_CLIENT_ID`. A variable whose name only *starts* with `PAYPAL_CLIENT_ID` (e.g. `PAYPAL_CLIENT_ID_BAAD_…`, which is how the Londonkoi Client ID is currently saved) is also tried, after the exact names. As a last resort the generic names `client_id` and `secret_key` (where the Londonkoi credentials were also saved in Netlify) are tried too. When several Client ID / Secret
 pairs are present, `paypal.ts` tries each and signs in with the first one PayPal accepts.
 
 Every order names that account as its `payee`, so the money is paid to Tomeka Jones's PayPal account
