@@ -218,6 +218,17 @@ export function PaypalCheckout({
         {starting ? 'Taking you to PayPal…' : 'Buy with PayPal'}
       </button>
       {error && <p role="alert" className="text-sm text-red-600 mt-3 max-w-sm">{error}</p>}
+      {/* Until PayPal accepts the site's credentials, the item can still be bought on Bandcamp. */}
+      {error && item.bandcampUrl && (
+        <a
+          href={item.bandcampUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block mt-3 text-sm font-semibold text-sky-700 underline hover:text-sky-900"
+        >
+          Buy {item.title} on Bandcamp instead
+        </a>
+      )}
     </div>
   )
 }
