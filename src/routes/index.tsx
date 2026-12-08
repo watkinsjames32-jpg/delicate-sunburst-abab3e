@@ -451,13 +451,13 @@ function Music() {
                 rel="noopener noreferrer"
                 className={`${PAYPAL_BUTTON} inline-block px-7 py-3`}
               >
-                Buy with PayPal
+                Buy
               </a>
             ) : featuredPurchasable ? (
               <PaypalCheckout item={featuredPurchasable} variant="lg" />
             ) : (
               <a href="/music#music" className={`${PAYPAL_BUTTON} inline-block px-7 py-3`}>
-                Buy with PayPal
+                Buy
               </a>
             )}
             <span className="text-sm text-slate-500">
