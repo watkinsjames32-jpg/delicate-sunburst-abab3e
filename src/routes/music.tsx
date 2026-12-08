@@ -460,7 +460,7 @@ function MusicStore() {
               <div className="mt-16">
                 <h2 className="text-2xl font-bold text-slate-900 mb-2">More singles</h2>
                 <p className="text-slate-600 mb-8">
-                  Hit play for a 30-second preview. Buy with PayPal for your full download.
+                  Hit play for a 30-second preview, then tap Download to buy the full MP3 with PayPal.
                 </p>
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {moreSingles.map((product) => (
