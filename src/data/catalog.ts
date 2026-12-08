@@ -86,6 +86,7 @@ export const products: Product[] = [
     priceCents: SINGLE_PRICE_CENTS,
     cover: '/img/ride-the-wave-cover.jpg',
     preview: '/audio/ride-the-wave-preview.mp3',
+    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/HA34JU8RUZC7E',
   },
   {
     sku: 'be-great',
