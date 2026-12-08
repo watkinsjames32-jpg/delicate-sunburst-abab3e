@@ -59,8 +59,6 @@ const SINGLE_PRICE_CENTS = 99
 export const products: Product[] = [
   {
     sku: 'facetime-single',
-    // PayPal hosted button EZHM2D2WJ3P9G, opened as its hosted payment link.
-    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/EZHM2D2WJ3P9G',
     title: 'FaceTime',
     format: singleFormat('320kbps', '2:38'),
     description:
@@ -71,8 +69,6 @@ export const products: Product[] = [
   },
   {
     sku: 'tomorrow',
-    // PayPal hosted button 6C9U43RULUGNS, opened as its hosted payment link.
-    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/6C9U43RULUGNS',
     title: 'Tomorrow (A Better You, A Better Me)',
     format: singleFormat('VBR ~260kbps', '3:05'),
     description:
@@ -83,8 +79,6 @@ export const products: Product[] = [
   },
   {
     sku: 'ride-the-wave',
-    // PayPal hosted button D97T83BH5GZWE, opened as its hosted payment link.
-    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/D97T83BH5GZWE',
     title: 'Ride The Wave',
     format: singleFormat('VBR ~190kbps', '2:53'),
     priceCents: SINGLE_PRICE_CENTS,
