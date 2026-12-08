@@ -443,7 +443,7 @@ function Music() {
           <YouTubeLink href={featuredProduct.youtubeUrl} title={featuredProduct.title} />
           <div className="flex flex-wrap items-center gap-4">
             {/* Hosted payment links send no file, so a single without one is bought
-                through the site's own PayPal checkout and downloads straight after. */}
+                through the site's own PayPal checkout; its Download button is on the order page. */}
             {featuredProduct.paypalPaymentUrl ? (
               <a
                 href={featuredProduct.paypalPaymentUrl}

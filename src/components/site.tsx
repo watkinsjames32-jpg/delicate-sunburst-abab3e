@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { Download, Pause, Play, Youtube } from 'lucide-react'
+import { Pause, Play, Youtube } from 'lucide-react'
 import { useRef, useState } from 'react'
 
 import type { Purchasable } from '../data/catalog'
@@ -213,14 +213,13 @@ export function PaypalCheckout({
         type="button"
         onClick={startCheckout}
         disabled={starting}
-        aria-label={item.kind === 'music' ? `Download ${item.title} — pay with PayPal` : undefined}
+        aria-label={item.kind === 'music' ? `Pay for ${item.title} with PayPal` : undefined}
         className={`${PAYPAL_BUTTON} inline-flex items-center gap-2 ${variant === 'lg' ? 'px-7 py-3' : 'px-5 py-2 text-sm'}`}
       >
-        {item.kind === 'music' && !starting && <Download className="w-4 h-4" aria-hidden="true" />}
-        {starting ? 'Taking you to PayPal…' : item.kind === 'music' ? 'Download' : 'Buy with PayPal'}
+        {starting ? 'Taking you to PayPal…' : item.kind === 'music' ? 'Pay with PayPal' : 'Buy with PayPal'}
       </button>
       {item.kind === 'music' && (
-        <p className="text-xs text-slate-500 mt-2">Pay with PayPal — your MP3 downloads right after.</p>
+        <p className="text-xs text-slate-500 mt-2">Your Download button unlocks on the checkout page once payment is made.</p>
       )}
       {error && <p role="alert" className="text-sm text-red-600 mt-3 max-w-sm">{error}</p>}
     </div>
