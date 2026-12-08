@@ -26,7 +26,7 @@ export function readEnv(name: string): string | null {
   return null
 }
 
-/** A per-item variable, e.g. `BANDCAMP_URL_KOI_WARE_HOODIE` for SKU `koi-ware-hoodie`. */
+/** A per-item variable, e.g. `SHOPIFY_HANDLE_KOI_WARE_HOODIE` for SKU `koi-ware-hoodie`. */
 export function readItemEnv(prefix: string, sku: string): string | null {
   return readEnv(`${prefix}_${sku}`)
 }

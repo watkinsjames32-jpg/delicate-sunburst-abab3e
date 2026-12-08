@@ -1,20 +1,10 @@
 /**
- * Where an item can be bought. Both storefronts can sell every item, and each
- * is optional per item — a card offers whichever of the two are set up.
- *
- * Either field can also be supplied, or overridden, from the environment so an
- * item can be opened for sale without a code change; see `src/server/bandcamp.ts`
- * and `src/server/shopify.ts`. Shopify and Bandcamp charge their own price and
- * run their own delivery, so `priceCents` has to be kept in step with both by
- * hand. PayPal (`src/server/paypal.ts`) can sell every item and charges
+ * Where an item can be bought. The Shopify handle can also be supplied from the
+ * environment; see `src/server/shopify.ts`. Shopify charges its own price, so
+ * `priceCents` has to be kept in step with it by hand. PayPal (`src/server/paypal.ts`) can sell every item and charges
  * `priceCents` itself; `sellOnPaypal` puts its button on the store page.
  */
 type Storefronts = {
-  /**
-   * The item's own page on Bandcamp (a track, album or merch URL). Bandcamp
-   * takes the payment and delivers the download or ships the item itself.
-   */
-  bandcampUrl?: string
   /**
    * Handle of the matching product in Shopify, i.e. the last part of its
    * `/products/<handle>` URL. Defaults to the SKU, so a Shopify product created
@@ -69,7 +59,6 @@ const SINGLE_PRICE_CENTS = 99
 export const products: Product[] = [
   {
     sku: 'facetime-single',
-    bandcampUrl: 'https://londonkoimusic.bandcamp.com/track/facetime',
     // PayPal hosted button EZHM2D2WJ3P9G, opened as its hosted payment link.
     paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/EZHM2D2WJ3P9G',
     title: 'FaceTime',
@@ -92,7 +81,6 @@ export const products: Product[] = [
   },
   {
     sku: 'ride-the-wave',
-    bandcampUrl: 'https://londonkoimusic.bandcamp.com/track/ride-the-wave',
     title: 'Ride The Wave',
     format: singleFormat('VBR ~190kbps', '2:53'),
     priceCents: SINGLE_PRICE_CENTS,
@@ -101,7 +89,6 @@ export const products: Product[] = [
   },
   {
     sku: 'be-great',
-    bandcampUrl: 'https://londonkoimusic.bandcamp.com/track/be-great-2',
     title: 'Be Great',
     format: singleFormat('VBR ~190kbps', '4:28'),
     priceCents: SINGLE_PRICE_CENTS,
@@ -110,7 +97,6 @@ export const products: Product[] = [
   },
   {
     sku: 'special',
-    bandcampUrl: 'https://londonkoimusic.bandcamp.com/track/special',
     title: 'Special',
     format: singleFormat('VBR ~180kbps', '4:13'),
     priceCents: SINGLE_PRICE_CENTS,
@@ -209,7 +195,6 @@ export const merch: MerchItem[] = [
     ],
     sizes: APPAREL_SIZES,
     colours: ['Black', 'White'],
-    bandcampUrl: 'https://londonkoimusic.bandcamp.com/merch/koi-ware-logo-tee',
     paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/W3SVY3YB8P662',
   },
   {
@@ -232,8 +217,6 @@ export const merch: MerchItem[] = [
     ],
     sizes: APPAREL_SIZES,
     colours: ['Black', 'White'],
-    // No listing of its own on Bandcamp yet, so this opens the merch page.
-    bandcampUrl: 'https://londonkoimusic.bandcamp.com/merch',
   },
   {
     sku: 'koi-ware-hoodie',
@@ -320,7 +303,6 @@ export function findPurchasable(sku: string): Purchasable | undefined {
       format: product.format,
       description: product.description,
       priceCents: product.priceCents,
-      bandcampUrl: product.bandcampUrl,
       shopifyHandle: product.shopifyHandle,
       paypalPaymentUrl: product.paypalPaymentUrl,
     }
@@ -337,7 +319,6 @@ export function findPurchasable(sku: string): Purchasable | undefined {
       priceCents: item.priceCents,
       sizes: item.sizes,
       colours: item.colours,
-      bandcampUrl: item.bandcampUrl,
       shopifyHandle: item.shopifyHandle,
       paypalPaymentUrl: item.paypalPaymentUrl,
     }

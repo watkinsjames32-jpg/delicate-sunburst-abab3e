@@ -5,8 +5,6 @@
  * - **Shopify**, when the store is connected and a product with the item's
  *   handle is in stock. The buyer picks a size here and goes straight to
  *   Shopify's checkout.
- * - **Bandcamp**, always: the item's own Bandcamp link when it has one,
- *   otherwise the artist's Bandcamp page. The buyer finishes on Bandcamp.
  * - **PayPal**, when PayPal accepts the app's credentials — for merch always, and for a
  *   single once its master is in the `music-downloads` store, since this site
  *   has to deliver the download itself.
@@ -16,14 +14,11 @@
  */
 
 import { merch, products } from '../data/catalog'
-import { bandcampUrlFor } from './bandcamp'
 import { skusWithMasters } from './downloads'
 import { paypalReady } from './paypal'
 import { shopifySellable } from './shopify'
 
 export type ItemAvailability = {
-  /** The item's Bandcamp page, when it is sold there. Public, so fine to send. */
-  bandcamp: string | null
   /** True when "Buy on Shopify" would reach a checkout. */
   shopify: boolean
   /** True when "Pay with PayPal" would reach a checkout. */
@@ -42,7 +37,6 @@ export async function storeAvailability(): Promise<StoreAvailability> {
   const items: Record<string, ItemAvailability> = {}
   for (const sku of skus) {
     items[sku] = {
-      bandcamp: bandcampUrlFor(sku),
       shopify: onShopify.has(sku),
       paypal: onPaypal.has(sku),
     }
@@ -71,7 +65,7 @@ async function paypalSellable(): Promise<Set<string>> {
 }
 
 /**
- * The outbound storefronts only — Bandcamp and Shopify — for the store page's
+ * Shopify availability for the store page's
  * buttons. PayPal is left out: its button is always shown and reports its own
  * problems at checkout, so the page doesn't wait on PayPal and Blobs to render.
  */
@@ -82,7 +76,6 @@ export async function outboundStorefronts(): Promise<StoreAvailability> {
   const items: Record<string, ItemAvailability> = {}
   for (const sku of skus) {
     items[sku] = {
-      bandcamp: bandcampUrlFor(sku),
       shopify: onShopify.has(sku),
       paypal: true,
     }
@@ -91,17 +84,9 @@ export async function outboundStorefronts(): Promise<StoreAvailability> {
   return { items }
 }
 
-/** Bandcamp links only, per SKU — all the store page's buy buttons need. */
-export function bandcampLinks(): Record<string, string | null> {
-  const links: Record<string, string | null> = {}
-  for (const item of [...products, ...merch]) links[item.sku] = bandcampUrlFor(item.sku)
-  return links
-}
-
-/** PayPal readiness and public Bandcamp links; no credentials leave the server. */
+/** PayPal readiness per SKU; no credentials leave the server. */
 export async function paypalStorefront(): Promise<StoreAvailability> {
   const enabled = await paypalSellable()
-  return { items: Object.fromEntries([...products, ...merch].map(item => [item.sku, {
-    bandcamp: bandcampUrlFor(item.sku), shopify: false, paypal: enabled.has(item.sku),
+  return { items: Object.fromEntries([...products, ...merch].map(item => [item.sku, { shopify: false, paypal: enabled.has(item.sku),
   }])) }
 }

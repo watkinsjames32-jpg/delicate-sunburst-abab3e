@@ -4,8 +4,7 @@ import { findPurchasable } from '../../data/catalog'
 import { describeShopifySetup, startShopifyCheckout } from '../../server/shopify'
 
 /**
- * POST → starts a Shopify checkout for one item. Bandcamp needs no endpoint:
- * its "Buy" button is a plain link to the item's Bandcamp page.
+ * POST → starts a Shopify checkout for one item.
  */
 export const Route = createFileRoute('/api/checkout')({
   server: {
