@@ -79,6 +79,9 @@ export const products: Product[] = [
     priceCents: SINGLE_PRICE_CENTS,
     cover: '/img/tomorrow-cover.jpg',
     preview: '/audio/tomorrow-preview.mp3',
+    // PayPal hosted payment link (set at the owner's request, December 2026). PayPal takes
+    // the payment and emails the seller; the MP3 is not delivered by this site.
+    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/W27LBLXPUNUY4',
   },
   {
     sku: 'ride-the-wave',
