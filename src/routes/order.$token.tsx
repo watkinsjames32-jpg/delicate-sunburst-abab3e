@@ -120,6 +120,28 @@ function MusicDownload({ order, token }: { order: OrderSummary; token: string })
   )
 }
 
+/**
+ * A single's Download button before PayPal has confirmed the payment: shown so
+ * the buyer knows where the file will be, but disabled until the order completes.
+ */
+function LockedDownload({ title }: { title: string }) {
+  return (
+    <div className="mt-6">
+      <button
+        type="button"
+        disabled
+        aria-disabled="true"
+        className="inline-block rounded-full bg-slate-200 text-slate-500 font-semibold px-7 py-3 cursor-not-allowed"
+      >
+        Download &ldquo;{title}&rdquo;
+      </button>
+      <p className="text-sm text-slate-500 mt-2">
+        The Download button activates as soon as your payment is confirmed.
+      </p>
+    </div>
+  )
+}
+
 function OrderPage() {
   const { order } = Route.useLoaderData()
   const { token } = Route.useParams()
@@ -179,6 +201,9 @@ function OrderPage() {
             </p>
           )}
           {body}
+          {order && order.kind === 'music' && ['created', 'pending'].includes(order.status) && (
+            <LockedDownload title={order.title} />
+          )}
           {order && ['created', 'pending'].includes(order.status) && (
             <button type="button" onClick={() => window.location.reload()} className={`${PRIMARY_BUTTON} mt-6`}>Check payment status</button>
           )}
