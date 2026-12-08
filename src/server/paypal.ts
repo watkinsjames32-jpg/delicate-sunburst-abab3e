@@ -103,7 +103,14 @@ function paypalConfigs(): PaypalConfig[] {
   const secrets = presentValues(CLIENT_SECRET_NAMES)
 
   return clientIds().flatMap((clientId) =>
-    secrets.map((clientSecret) => ({ apiBase, clientId, clientSecret })),
+    secrets.flatMap((clientSecret) => {
+      // A Client ID pasted into the Secret field (or the reverse) can never sign in.
+      if (clientId === clientSecret) {
+        console.warn('Skipping a PayPal Client ID / Secret pair with identical values — one was pasted into the wrong field')
+        return []
+      }
+      return [{ apiBase, clientId, clientSecret }]
+    }),
   )
 }
 
