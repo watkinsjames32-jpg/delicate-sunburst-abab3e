@@ -159,8 +159,8 @@ export function YouTubeLink({ href, title }: { href?: string; title: string }) {
   )
 }
 
-export const PAYPAL_BUTTON =
-  'rounded-full bg-[#0070ba] text-white font-semibold hover:bg-[#005ea6] transition-colors shadow-sm disabled:opacity-60'
+export const BUY_BUTTON =
+  'rounded-full bg-amber-400 text-slate-900 font-semibold hover:bg-amber-300 transition-colors shadow-sm disabled:opacity-60'
 
 /**
  * "Buy" for an item this site sells itself. The buyer's size and
@@ -214,7 +214,7 @@ export function PaypalCheckout({
         onClick={startCheckout}
         disabled={starting}
         aria-label={`Buy ${item.title}`}
-        className={`${PAYPAL_BUTTON} inline-flex items-center gap-2 ${variant === 'lg' ? 'px-7 py-3' : 'px-5 py-2 text-sm'}`}
+        className={`${BUY_BUTTON} inline-flex items-center gap-2 ${variant === 'lg' ? 'px-7 py-3' : 'px-5 py-2 text-sm'}`}
       >
         {starting ? 'Taking you to payment…' : 'Buy'}
       </button>
