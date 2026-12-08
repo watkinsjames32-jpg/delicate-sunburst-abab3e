@@ -66,9 +66,8 @@ export const products: Product[] = [
     priceCents: SINGLE_PRICE_CENTS,
     cover: '/img/facetime-new-hot-single.jpg',
     preview: '/audio/facetime-preview.mp3',
-    // PayPal hosted payment link: PayPal takes the payment, but this site doesn't
-    // record the order or serve the download, so the MP3 is sent to the buyer by hand.
-    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/47QCJL8Q33XBC',
+    // Sold through the site's own PayPal checkout (no hosted link), so after paying
+    // the buyer lands on their order page with the Download button for the MP3.
   },
   {
     sku: 'tomorrow',
