@@ -1,6 +1,6 @@
 /**
  * PayPal orders as recorded in the site database — the one place this site
- * keeps order state, because PayPal (unlike Shopify and Bandcamp) delivers
+ * keeps order state, because PayPal (unlike Shopify) delivers
  * nothing itself.
  *
  * Server-only. Never import it from a component.
