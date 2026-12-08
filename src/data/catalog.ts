@@ -71,6 +71,8 @@ export const products: Product[] = [
   },
   {
     sku: 'tomorrow',
+    // PayPal hosted button JBH6UBCV7K2NG, opened as its hosted payment link.
+    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/JBH6UBCV7K2NG',
     title: 'Tomorrow (A Better You, A Better Me)',
     format: singleFormat('VBR ~260kbps', '3:05'),
     description:
