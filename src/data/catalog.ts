@@ -66,7 +66,6 @@ export const products: Product[] = [
     priceCents: SINGLE_PRICE_CENTS,
     cover: '/img/facetime-new-hot-single.jpg',
     preview: '/audio/facetime-preview.mp3',
-    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/4288J2CTXKFTS',
   },
   {
     sku: 'tomorrow',
@@ -77,7 +76,6 @@ export const products: Product[] = [
     priceCents: SINGLE_PRICE_CENTS,
     cover: '/img/tomorrow-cover.jpg',
     preview: '/audio/tomorrow-preview.mp3',
-    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/P2JVF98W9BWSJ',
   },
   {
     sku: 'ride-the-wave',
@@ -86,7 +84,6 @@ export const products: Product[] = [
     priceCents: SINGLE_PRICE_CENTS,
     cover: '/img/ride-the-wave-cover.jpg',
     preview: '/audio/ride-the-wave-preview.mp3',
-    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/HA34JU8RUZC7E',
   },
   {
     sku: 'be-great',
