@@ -77,6 +77,7 @@ export const products: Product[] = [
     priceCents: SINGLE_PRICE_CENTS,
     cover: '/img/tomorrow-cover.jpg',
     preview: '/audio/tomorrow-preview.mp3',
+    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/P2JVF98W9BWSJ',
   },
   {
     sku: 'ride-the-wave',
