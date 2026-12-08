@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { FishSymbol } from 'lucide-react'
 import { useState } from 'react'
 
-import { Footer, Nav, PAYPAL_BUTTON, PaypalCheckout, PreviewPlayer, YouTubeLink, img } from '../components/site'
+import { Footer, Nav, BUY_BUTTON, PaypalCheckout, PreviewPlayer, YouTubeLink, img } from '../components/site'
 import { siteUrl } from './__root'
 import {
   formatPrice,
@@ -58,7 +58,7 @@ function BuyOptions({ sku, variant = 'lg' }: { sku: string; variant?: 'lg' | 'sm
         href={item.paypalPaymentUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${PAYPAL_BUTTON} inline-block ${variant === 'lg' ? 'px-7 py-3' : 'px-5 py-2 text-sm'}`}
+        className={`${BUY_BUTTON} inline-block ${variant === 'lg' ? 'px-7 py-3' : 'px-5 py-2 text-sm'}`}
       >
         Buy
       </a>

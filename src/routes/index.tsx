@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 
-import { Footer, Nav, PAYPAL_BUTTON, PaypalCheckout, PreviewPlayer, YouTubeLink, img } from '../components/site'
+import { Footer, Nav, BUY_BUTTON, PaypalCheckout, PreviewPlayer, YouTubeLink, img } from '../components/site'
 import { featuredProduct, findPurchasable, merch } from '../data/catalog'
 import { pastEvents, upcomingEvents } from '../data/events'
 import type { EventMedia, PastEvent, UpcomingEvent } from '../data/events'
@@ -449,14 +449,14 @@ function Music() {
                 href={featuredProduct.paypalPaymentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${PAYPAL_BUTTON} inline-block px-7 py-3`}
+                className={`${BUY_BUTTON} inline-block px-7 py-3`}
               >
                 Buy
               </a>
             ) : featuredPurchasable ? (
               <PaypalCheckout item={featuredPurchasable} variant="lg" />
             ) : (
-              <a href="/music#music" className={`${PAYPAL_BUTTON} inline-block px-7 py-3`}>
+              <a href="/music#music" className={`${BUY_BUTTON} inline-block px-7 py-3`}>
                 Buy
               </a>
             )}
