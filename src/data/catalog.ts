@@ -81,6 +81,8 @@ export const products: Product[] = [
   },
   {
     sku: 'ride-the-wave',
+    // PayPal hosted button D97T83BH5GZWE, opened as its hosted payment link.
+    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/D97T83BH5GZWE',
     title: 'Ride The Wave',
     format: singleFormat('VBR ~190kbps', '2:53'),
     priceCents: SINGLE_PRICE_CENTS,
