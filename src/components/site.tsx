@@ -163,7 +163,7 @@ export const PAYPAL_BUTTON =
   'rounded-full bg-[#0070ba] text-white font-semibold hover:bg-[#005ea6] transition-colors shadow-sm disabled:opacity-60'
 
 /**
- * "Pay with PayPal" for an item this site sells itself. The buyer's size and
+ * "Buy" for an item this site sells itself. The buyer's size and
  * colour go to `/api/paypal/checkout`, which sends them on to PayPal; if the
  * order can't be started, the endpoint's reason is shown on the card.
  */
@@ -213,13 +213,13 @@ export function PaypalCheckout({
         type="button"
         onClick={startCheckout}
         disabled={starting}
-        aria-label={item.kind === 'music' ? `Pay for ${item.title} with PayPal` : undefined}
+        aria-label={`Buy ${item.title}`}
         className={`${PAYPAL_BUTTON} inline-flex items-center gap-2 ${variant === 'lg' ? 'px-7 py-3' : 'px-5 py-2 text-sm'}`}
       >
-        {starting ? 'Taking you to PayPal…' : item.kind === 'music' ? 'Pay with PayPal' : 'Buy with PayPal'}
+        {starting ? 'Taking you to payment…' : 'Buy'}
       </button>
       {item.kind === 'music' && (
-        <p className="text-xs text-slate-500 mt-2">Your Download button unlocks on the checkout page once payment is made.</p>
+        <p className="text-xs text-slate-500 mt-2">After you pay, you land on your order page with the Download button for your single.</p>
       )}
       {error && <p role="alert" className="text-sm text-red-600 mt-3 max-w-sm">{error}</p>}
     </div>
