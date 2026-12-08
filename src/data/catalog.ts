@@ -90,6 +90,9 @@ export const products: Product[] = [
     priceCents: SINGLE_PRICE_CENTS,
     cover: '/img/ride-the-wave-cover.jpg',
     preview: '/audio/ride-the-wave-preview.mp3',
+    // PayPal hosted payment link (set at the owner's request, December 2026). PayPal takes
+    // the payment and emails the seller; the MP3 is not delivered by this site.
+    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/9XUVD2KPQKA4Y',
   },
   {
     sku: 'be-great',
