@@ -335,6 +335,9 @@ export async function createPaypalOrder(
             brand_name: 'London Koi',
             shipping_preference: isMerch ? 'GET_FROM_FILE' : 'NO_SHIPPING',
             user_action: 'PAY_NOW',
+            // Open on the card form, so buyers without a PayPal account see a
+            // checkout rather than a login screen (they can still log in).
+            landing_page: 'GUEST_CHECKOUT',
             return_url: `${options.origin}/api/paypal/return`,
             cancel_url: `${options.origin}/music`,
           },
