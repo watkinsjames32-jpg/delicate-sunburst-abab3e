@@ -68,7 +68,7 @@ export const products: Product[] = [
     preview: '/audio/facetime-preview.mp3',
     // PayPal hosted payment link (set at the owner's request, December 2026). PayPal takes
     // the payment and emails the seller; the MP3 is not delivered by this site.
-    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/MPTMC49QR3T6C',
+    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/7BLXAPB794NW2',
   },
   {
     sku: 'tomorrow',
