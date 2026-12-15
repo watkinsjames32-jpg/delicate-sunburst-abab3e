@@ -193,7 +193,6 @@ export const merch: MerchItem[] = [
     ],
     sizes: APPAREL_SIZES,
     colours: ['Black', 'White'],
-    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/W3SVY3YB8P662',
   },
   {
     sku: 'koi-ware-facetime-tee',
