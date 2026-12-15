@@ -66,9 +66,6 @@ export const products: Product[] = [
     priceCents: SINGLE_PRICE_CENTS,
     cover: '/img/facetime-new-hot-single.jpg',
     preview: '/audio/facetime-preview.mp3',
-    // PayPal hosted payment link (set at the owner's request, December 2026). PayPal takes
-    // the payment and emails the seller; the MP3 is not delivered by this site.
-    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/7BLXAPB794NW2',
   },
   {
     sku: 'tomorrow',
@@ -79,9 +76,6 @@ export const products: Product[] = [
     priceCents: SINGLE_PRICE_CENTS,
     cover: '/img/tomorrow-cover.jpg',
     preview: '/audio/tomorrow-preview.mp3',
-    // PayPal hosted payment link (set at the owner's request, December 2026). PayPal takes
-    // the payment and emails the seller; the MP3 is not delivered by this site.
-    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/W27LBLXPUNUY4',
   },
   {
     sku: 'ride-the-wave',
@@ -90,9 +84,6 @@ export const products: Product[] = [
     priceCents: SINGLE_PRICE_CENTS,
     cover: '/img/ride-the-wave-cover.jpg',
     preview: '/audio/ride-the-wave-preview.mp3',
-    // PayPal hosted payment link (set at the owner's request, December 2026). PayPal takes
-    // the payment and emails the seller; the MP3 is not delivered by this site.
-    paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/9XUVD2KPQKA4Y',
   },
   {
     sku: 'be-great',
