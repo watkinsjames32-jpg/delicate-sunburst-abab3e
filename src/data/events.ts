@@ -1,6 +1,12 @@
 /** A photo or video from a featured performance, served out of `public/`. */
 export type EventMedia =
-  | { type: 'photo'; src: string; alt: string }
+  | {
+      type: 'photo'
+      src: string
+      alt: string
+      /** Landscape photo or graphic: spans the full width of the card at 16:9 instead of a square tile. */
+      wide?: boolean
+    }
   | {
       type: 'video'
       src: string
@@ -101,6 +107,20 @@ export const upcomingEvents: UpcomingEvent[] = [
 
 /** Newest first. */
 export const pastEvents: PastEvent[] = [
+  {
+    title: 'Alabama Athletics National Anthem',
+    location: 'Tuscaloosa, Alabama',
+    description:
+      'London Koi sang the national anthem for University of Alabama Athletics, and her performance photo was chosen as the face of Alabama Athletics\' National Anthem Open Call.',
+    media: [
+      {
+        type: 'photo',
+        src: '/img/events/alabama-athletics-national-anthem.jpg',
+        alt: 'Alabama Athletics National Anthem Open Call graphic: London Koi singing into a microphone in a white button-down shirt and fringed jeans in an arena, beside "National Anthem Open Call — Sep 29 | 5-8PM, Foster Auditorium"',
+        wide: true,
+      },
+    ],
+  },
   {
     title: 'WATC 57 Atlanta Live!',
     location: 'Atlanta, Georgia',

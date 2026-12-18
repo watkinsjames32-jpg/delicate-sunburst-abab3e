@@ -355,13 +355,20 @@ function EventMediaTile({ item }: { item: EventMedia }) {
     )
   }
 
+  const wide = item.type === 'photo' && item.wide
   return (
-    <div className="aspect-square rounded-2xl overflow-hidden bg-slate-900">
+    <div
+      className={
+        wide
+          ? 'col-span-2 md:col-span-3 aspect-video rounded-2xl overflow-hidden bg-slate-900'
+          : 'aspect-square rounded-2xl overflow-hidden bg-slate-900'
+      }
+    >
       {item.type === 'photo' ? (
         <img
           src={img(item.src, 600)}
           srcSet={`${img(item.src, 400)} 400w, ${img(item.src, 600)} 600w, ${img(item.src, 900)} 900w`}
-          sizes="(min-width: 768px) 30vw, 45vw"
+          sizes={wide ? '(min-width: 768px) 60vw, 90vw' : '(min-width: 768px) 30vw, 45vw'}
           alt={item.alt}
           loading="lazy"
           onError={() => setFailed(true)}
