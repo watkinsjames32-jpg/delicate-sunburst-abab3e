@@ -108,6 +108,16 @@ export const upcomingEvents: UpcomingEvent[] = [
 /** Newest first. */
 export const pastEvents: PastEvent[] = [
   {
+    title: 'OLD SKOOL THURSDAY',
+    media: [
+      {
+        type: 'video',
+        src: '/video/events/old-skool-thursday.mp4',
+        label: 'OLD SKOOL THURSDAY event video',
+      },
+    ],
+  },
+  {
     title: 'London Koi Live Performance',
     media: [
       {
