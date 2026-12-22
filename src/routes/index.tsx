@@ -240,7 +240,9 @@ function Events() {
           </div>
         )}
 
-        <h3 className="text-xl font-semibold text-slate-800 mt-16 mb-6">Past Events</h3>
+        <h3 id="past-events" className="scroll-mt-24 text-xl font-semibold text-slate-800 mt-16 mb-6">
+          Past Events
+        </h3>
         <div className="space-y-10">
           {pastEvents.map((event) => (
             <EventCard key={event.title} event={event} />
