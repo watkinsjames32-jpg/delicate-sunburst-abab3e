@@ -108,6 +108,16 @@ export const upcomingEvents: UpcomingEvent[] = [
 /** Newest first. */
 export const pastEvents: PastEvent[] = [
   {
+    title: 'London Koi Live Performance',
+    media: [
+      {
+        type: 'video',
+        src: '/video/events/london-koi-live-performance.mp4',
+        label: 'London Koi singing live',
+      },
+    ],
+  },
+  {
     title: 'Alabama Athletics National Anthem',
     location: 'Tuscaloosa, Alabama',
     description:
