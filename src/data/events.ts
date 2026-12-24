@@ -108,6 +108,11 @@ export const upcomingEvents: UpcomingEvent[] = [
 /** Newest first. */
 export const pastEvents: PastEvent[] = [
   {
+    title: 'Making of Super Stars',
+    // No photos or video sent over yet; the card shows its "coming soon" tile.
+    media: [],
+  },
+  {
     title: 'OLD SKOOL THURSDAY',
     media: [
       {
