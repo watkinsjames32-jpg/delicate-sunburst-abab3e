@@ -115,6 +115,11 @@ export const pastEvents: PastEvent[] = [
         src: '/video/events/making-of-super-stars.mp4',
         label: 'London Koi in the Making of Super Stars video',
       },
+      {
+        type: 'video',
+        src: '/video/events/making-of-super-stars-30-second-clip.mp4',
+        label: 'Making of Super Stars 30-second clip',
+      },
     ],
   },
   {
