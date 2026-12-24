@@ -109,8 +109,13 @@ export const upcomingEvents: UpcomingEvent[] = [
 export const pastEvents: PastEvent[] = [
   {
     title: 'Making of Super Stars',
-    // No photos or video sent over yet; the card shows its "coming soon" tile.
-    media: [],
+    media: [
+      {
+        type: 'video',
+        src: '/video/events/making-of-super-stars.mp4',
+        label: 'London Koi in the Making of Super Stars video',
+      },
+    ],
   },
   {
     title: 'OLD SKOOL THURSDAY',
